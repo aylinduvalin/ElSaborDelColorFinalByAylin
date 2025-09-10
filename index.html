@@ -1,0 +1,282 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Sabor del Color 🍇</title>
+  <style>
+    :root {
+      --morado-principal: #6948B8;
+      --morado-claro: #8b6edd;
+      --morado-suave: #ede7f6;
+      --texto-principal: #2e1c5c;
+      --blanco: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--morado-suave);
+      color: var(--texto-principal);
+    }
+
+    header {
+      background-color: var(--morado-principal);
+      color: var(--blanco);
+      padding: 25px 0;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.8em;
+    }
+
+    header p {
+      margin: 10px 0 0;
+      font-style: italic;
+      font-size: 1.1em;
+    }
+
+    nav {
+      background-color: var(--morado-claro);
+      padding: 15px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Menú principal como lista */
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: inline-flex;
+      gap: 20px;
+    }
+
+    nav li {
+      position: relative;
+    }
+
+    nav a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: color 0.3s;
+      padding: 8px 12px;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: #ffd6ff;
+    }
+
+    /* Estilos para el menú desplegable */
+    nav li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: var(--morado-claro);
+      padding: 10px 0;
+      border-radius: 0 0 8px 8px;
+      min-width: 180px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      z-index: 1000;
+      flex-direction: column;
+    }
+
+    nav li:hover > ul {
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav li ul li {
+      width: 100%;
+      text-align: left;
+    }
+
+    nav li ul li a {
+      padding: 8px 16px;
+      margin: 0;
+      font-weight: normal;
+      font-size: 1em;
+      display: block;
+    }
+
+    nav li ul li a:hover {
+      background-color: #7d5bbf;
+      color: var(--blanco);
+    }
+
+    section {
+      background-color: var(--blanco);
+      padding: 30px;
+      margin: 30px auto;
+      max-width: 1000px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+    }
+
+    section h2 {
+      color: var(--morado-principal);
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      line-height: 1.6;
+      font-size: 1.1em;
+    }
+
+    .receta {
+      display: flex;
+      flex-wrap: wrap;
+      background-color: var(--morado-suave);
+      padding: 20px;
+      margin-top: 20px;
+      border-left: 5px solid var(--morado-principal);
+      border-radius: 8px;
+      gap: 20px;
+    }
+
+    .receta img {
+      max-width: 300px;
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .receta-texto {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .receta h3 {
+      margin-top: 0;
+      color: var(--morado-principal);
+    }
+
+    footer {
+      background-color: var(--morado-principal);
+      color: var(--blanco);
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+      nav li ul {
+        position: static;
+        box-shadow: none;
+        border-radius: 0;
+        display: none;
+        padding: 0;
+      }
+      nav li:hover > ul {
+        display: block;
+      }
+      nav li ul li a {
+        padding-left: 30px;
+      }
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+      .receta {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>El Sabor del Color</h1>
+    <p>By Aylin</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li>
+        <a href="#recetas">Recetas ▼</a>
+        <ul>
+          <li><a href="receta1.html">Risotto de Remolacha</a></li>
+          <li><a href="receta2.html">Mousse de Arándanos</a></li>
+          <li><a href="receta3.html">Ensalada de Uvas y Queso Azul</a></li>
+        </ul>
+      </li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="formulario.html">Encuesta</a></li>
+      <!-- Menú desplegable Más sobre nosotros -->
+      <li>
+        <a href="#">Más sobre nosotros ▼</a>
+        <ul>
+          <li><a href="maridaje.pdf" download>Maridaje</a></li>
+          <li><a href="colores.pdf" download>Nuestra Paleta de Colores</a></li>
+          <li><a href="menu.pdf" download>Mesnú de TEmporada</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <section id="inicio">
+    <h2>Bienvenidos</h2>
+    <p>Explora sabores únicos, recetas exclusivas y tips culinarios en un entorno lleno de color y sabor. ¡Bienvenidos a <strong>El Sabor del Color</strong>!</p>
+  </section>
+
+  <section id="recetas">
+    <h2>Recetas Destacadas</h2>
+
+    <div class="receta">
+      <img src="rissoto.jpg" alt="Risotto de remolacha">
+      <div class="receta-texto">
+        <h3>Risotto de Remolacha</h3>
+        <p>Cremoso, vibrante y lleno de sabor. Una receta que sorprende con su color y su delicado toque de queso parmesano.</p>
+      </div>
+    </div>
+
+    <div class="receta">
+      <img src="muss.jpg" alt="Mousse de arándanos">
+      <div class="receta-texto">
+        <h3>Mousse de Arándanos</h3>
+        <p>Postre ligero y afrutado con base de crema y arándanos frescos. Ideal para cerrar una cena elegante.</p>
+      </div>
+    </div>
+
+    <div class="receta">
+      <img src="ensalada.jpeg" alt="Ensalada de uvas">
+      <div class="receta-texto">
+        <h3>Ensalada de Uvas y Queso Azul</h3>
+        <p>Mezcla de dulzura y sabor intenso en una ensalada fresca y colorida. Acompañada con nueces tostadas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contáctanos</h2>
+    <p>¿Tienes una receta colorida para compartir? Escríbenos a <strong>aylinj.rm@gmail.com</strong> o síguenos en redes sociales. ¡Queremos conocerte!</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 El Sabor del Color - Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>

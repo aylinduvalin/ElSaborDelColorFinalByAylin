@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuesta 🤨</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #5A73D6, #8EA2F5);
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      color: #fff;
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 650px;
+      color: #333;
+      animation: fadeIn 1s ease;
+    }
+    h2 {
+      margin-bottom: 10px;
+      text-align: center;
+      color: #5A73D6;
+      font-size: 26px;
+    }
+    h3 {
+      margin-bottom: 25px;
+      text-align: center;
+      color: #666;
+      font-weight: normal;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #444;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #5A73D6;
+      box-shadow: 0 0 6px rgba(90,115,214,0.5);
+    }
+    textarea {
+      resize: none;
+      height: 90px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      background: #5A73D6;
+      color: white;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      margin-bottom: 10px;
+    }
+    button:hover {
+      background: #4a5fc4;
+      transform: scale(1.03);
+    }
+
+    /* Botón especial más pequeño para volver al inicio */
+    .btn-inicio {
+      width: 60%;              /* más pequeño */
+      margin: 0 auto;          /* centrado */
+      display: block;
+      background: #8E9CDE;     /* color que pediste */
+      font-size: 14px;         /* texto más pequeño */
+      padding: 10px;           /* menos alto */
+    }
+    .btn-inicio:hover {
+      background: #7a89cf;     /* un poco más oscuro al pasar el mouse */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>El sabor del color 🍇</h2>
+    <h3>Encuesta de Hábitos Alimenticios</h3>
+    <form action="https://formspree.io/f/xwpqdrrn" method="POST">
+
+      <!-- Pregunta 1 -->
+      <label for="p1">1. ¿Qué tan frecuentemente consumes postres?</label>
+      <select id="p1" name="consumo_postres" required>
+        <option value="">Selecciona una opción</option>
+        <option>Diariamente</option>
+        <option>Varias veces por semana</option>
+        <option>Una vez por semana</option>
+        <option>Rara vez</option>
+        <option>Nunca</option>
+      </select>
+
+      <!-- Pregunta 2 -->
+      <label for="p2">2. ¿Prefieres los alimentos dulces o salados?</label>
+      <select id="p2" name="dulce_salado" required>
+        <option value="">Selecciona una opción</option>
+        <option>Dulces</option>
+        <option>Salados</option>
+        <option>Ambos por igual</option>
+      </select>
+
+      <!-- Pregunta 3 -->
+      <label for="p3">3. ¿Al elegir algún platillo te basas solo en la imagen que aparece en el menú?</label>
+      <select id="p3" name="basado_en_imagen" required>
+        <option value="">Selecciona una opción</option>
+        <option>Sí, casi siempre</option>
+        <option>A veces</option>
+        <option>No, me baso en la descripción</option>
+      </select>
+
+      <!-- Pregunta 4 -->
+      <label for="p4">4. ¿Hay algún alimento que no te guste solo con verlo?</label>
+      <textarea id="p4" name="alimento_no_gusta" placeholder="Escribe tu respuesta..." required></textarea>
+
+      <!-- Pregunta 5 -->
+      <label for="p5">5. Al ver recetas en las redes sociales, ¿sueles guardarlas para prepararlas posteriormente?</label>
+      <select id="p5" name="guardar_recetas" required>
+        <option value="">Selecciona una opción</option>
+        <option>Sí, siempre</option>
+        <option>A veces</option>
+        <option>No</option>
+      </select>
+
+      <!-- Pregunta 6 -->
+      <label for="p6">6. De ser así, ¿qué tan frecuentemente sueles preparar las recetas que guardas?</label>
+      <select id="p6" name="preparar_recetas" required>
+        <option value="">Selecciona una opción</option>
+        <option>Muy frecuentemente</option>
+        <option>Ocasionalmente</option>
+        <option>Rara vez</option>
+        <option>Nunca</option>
+      </select>
+
+      <!-- Botón enviar -->
+      <button type="submit">Enviar Respuestas</button>
+    </form>
+
+    <!-- ✅ Botón para volver al inicio -->
+    <button class="btn-inicio" onclick="window.location.href='index.html'">Volver al Inicio</button>
+  </div>
+
+</body>
+</html>
